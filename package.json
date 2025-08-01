@@ -1,0 +1,123 @@
+{
+  "name": "llm-code-autocomplete",
+  "displayName": "LLM Code Autocomplete",
+  "description": "AI-powered code completion using any OpenAI-compatible API",
+  "version": "0.1.0",
+  "publisher": "maximerivest",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maximerivest/llm-code-autocomplete"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "code completion",
+    "openai",
+    "autocomplete",
+    "llm"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "llmCodeAutocomplete.complete",
+        "title": "LLM: Complete Code Section"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "llmCodeAutocomplete.complete",
+        "key": "ctrl+shift+g",
+        "mac": "cmd+shift+g",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "LLM Code Autocomplete",
+      "properties": {
+        "llmCodeAutocomplete.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your API key for the LLM provider. If not set, will use LLM_API_KEY environment variable.",
+          "order": 1
+        },
+        "llmCodeAutocomplete.apiEndpoint": {
+          "type": "string",
+          "default": "http://localhost:8000/v1",
+          "description": "The OpenAI-compatible API endpoint URL (e.g., https://api.openai.com/v1, https://api.groq.com/openai/v1, http://localhost:8000/v1)",
+          "order": 2
+        },
+        "llmCodeAutocomplete.model": {
+          "type": "string",
+          "default": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+          "description": "The model to use for code completion. Examples: gpt-4.1, Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8, or any model name supported by your API endpoint",
+          "order": 3
+        },
+        "llmCodeAutocomplete.maxTokens": {
+          "type": "number",
+          "default": 2048,
+          "minimum": 128,
+          "maximum": 8192,
+          "description": "Maximum number of tokens to generate",
+          "order": 4
+        },
+        "llmCodeAutocomplete.temperature": {
+          "type": "number",
+          "default": 0.3,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Temperature for generation (0.0 = deterministic, 1.0 = creative)",
+          "order": 5
+        },
+        "llmCodeAutocomplete.streaming": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable streaming responses (shows code as it's generated)",
+          "order": 6
+        },
+        "llmCodeAutocomplete.contextFileLimit": {
+          "type": "number",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 20,
+          "description": "Maximum number of other open files to include as context",
+          "order": 7
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.x",
+    "@typescript-eslint/parser": "^6.x",
+    "eslint": "^8.x",
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.x",
+    "webpack": "^5.101.0",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "openai": "^4.73.0"
+  }
+}

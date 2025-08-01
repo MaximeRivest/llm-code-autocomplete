@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="128" height="128" rx="24" fill="#1e1e1e"/>
+  
+  <!-- Code brackets -->
+  <g stroke="#4fc3f7" stroke-width="3" fill="none" stroke-linecap="round">
+    <!-- Left bracket -->
+    <path d="M 35 40 L 25 64 L 35 88" />
+    <!-- Right bracket -->
+    <path d="M 93 40 L 103 64 L 93 88" />
+  </g>
+  
+  <!-- AI Brain/Network symbol in center -->
+  <g transform="translate(64, 64)">
+    <!-- Central node -->
+    <circle cx="0" cy="0" r="8" fill="#29b6f6"/>
+    
+    <!-- Connecting lines -->
+    <g stroke="#29b6f6" stroke-width="2" opacity="0.8">
+      <!-- Top connections -->
+      <line x1="0" y1="-8" x2="0" y2="-20"/>
+      <line x1="-6" y1="-6" x2="-14" y2="-14"/>
+      <line x1="6" y1="-6" x2="14" y2="-14"/>
+      
+      <!-- Bottom connections -->
+      <line x1="0" y1="8" x2="0" y2="20"/>
+      <line x1="-6" y1="6" x2="-14" y2="14"/>
+      <line x1="6" y1="6" x2="14" y2="14"/>
+      
+      <!-- Side connections -->
+      <line x1="-8" y1="0" x2="-20" y2="0"/>
+      <line x1="8" y1="0" x2="20" y2="0"/>
+    </g>
+    
+    <!-- Outer nodes -->
+    <g fill="#4fc3f7">
+      <!-- Top nodes -->
+      <circle cx="0" cy="-24" r="4"/>
+      <circle cx="-17" cy="-17" r="4"/>
+      <circle cx="17" cy="-17" r="4"/>
+      
+      <!-- Bottom nodes -->
+      <circle cx="0" cy="24" r="4"/>
+      <circle cx="-17" cy="17" r="4"/>
+      <circle cx="17" cy="17" r="4"/>
+      
+      <!-- Side nodes -->
+      <circle cx="-24" cy="0" r="4"/>
+      <circle cx="24" cy="0" r="4"/>
+    </g>
+  </g>
+  
+  <!-- Code completion hint (typing cursor) -->
+  <g transform="translate(64, 95)">
+    <rect x="-2" y="0" width="4" height="16" fill="#81c784" rx="1">
+      <animate attributeName="opacity" values="1;0;1" dur="1.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  
+  <!-- Small code lines suggestion -->
+  <g opacity="0.5">
+    <rect x="45" y="105" width="20" height="2" fill="#81c784" rx="1"/>
+    <rect x="68" y="105" width="15" height="2" fill="#81c784" rx="1"/>
+  </g>
+</svg>
